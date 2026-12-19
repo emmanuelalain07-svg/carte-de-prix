@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte de prix</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f8;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .pricing {
+            width: 100%;
+            max-width: 360px;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .pricing:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.13);
+        }
+
+        .title {
+            font-size: 24px;
+            color: #222;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #6c4ce8;
+            margin-bottom: 25px;
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+
+        .features li::before {
+            content: "✓ ";
+            color: #6c4ce8;
+            font-weight: bold;
+        }
+
+        .btn {
+            width: 100%;
+            background: #6c4ce8;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #5033bd;
+        }
+
+        .btn:focus-visible {
+            outline: 3px solid #b8a8ff;
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main id="pricing-container"></main>
+
+    <script>
+        // Fonction permettant de créer une carte personnalisable
+        function createPricingCard(title, price, features) {
+
+            const card = document.createElement("article");
+            card.className = "pricing";
+
+            const heading = document.createElement("h2");
+            heading.className = "title";
+            heading.textContent = title;
+
+            const priceElement = document.createElement("p");
+            priceElement.className = "price";
+            priceElement.textContent = price;
+
+            const featureList = document.createElement("ul");
+            featureList.className = "features";
+
+            features.forEach(function(feature) {
+                const item = document.createElement("li");
+                item.textContent = feature;
+                featureList.appendChild(item);
+            });
+
+            const button = document.createElement("button");
+            button.className = "btn";
+            button.textContent = "Démarrer l'essai";
+
+            button.addEventListener("click", function() {
+                alert("Vous avez choisi le forfait : " + title);
+            });
+
+            card.appendChild(heading);
+            card.appendChild(priceElement);
+            card.appendChild(featureList);
+            card.appendChild(button);
+
+            return card;
+        }
+
+        // Création de la carte
+        const pricingContainer = document.getElementById("pricing-container");
+
+        const basicPlan = createPricingCard(
+            "Forfait de base",
+            "9,99 $/mois",
+            [
+                "1 Go de stockage",
+                "Assistance de base",
+                "Toutes les fonctionnalités principales"
+            ]
+        );
+
+        pricingContainer.appendChild(basicPlan);
+    </script>
+
+</body>
+</html>
